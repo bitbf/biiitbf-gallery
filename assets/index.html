@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIIITBF · 作品素材索引</title>
+<style>
+  @font-face{font-family:Pixel;src:url(fonts/tqiZMWWRtRr0QZo2zvUKP6F0Crg.woff2)}
+  *{box-sizing:border-box}
+  body{background:#111;color:#f4f4f4;margin:0 auto;max-width:1640px;padding:clamp(20px,5vw,78px);font:16px/1.6 system-ui,sans-serif}
+  h1{font:clamp(40px,7vw,86px)/1.1 Pixel,monospace;letter-spacing:-.045em;margin:0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  header a{color:inherit;text-underline-offset:6px}
+  h2{margin:42px 0 14px;border-top:1px solid #444;padding-top:22px;font-size:1.25rem}
+  p{color:#bbb;margin:20px 0}
+  #works>section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:32px 20px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:225px;border-radius:22px;display:block;object-fit:contain;background:#202020}
+  a:focus-visible img,a:hover img{outline:2px solid #ffc956}
+  figcaption{margin:10px 0 3px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  small{color:#aaa;white-space:nowrap;font-variant-numeric:tabular-nums}
+  code{font:13px/1.5 monospace;color:#f7d99b;overflow-wrap:anywhere;user-select:all}
+</style>
+<script src="../src/content.js"></script>
+</head>
+<body>
+<header><h1>BIIITBF</h1><a href="../index.html">打开作品网站 ↗</a></header>
+<p>点击缩略图可查看原图。单击文件名即可选中，复制后可在 <code>src/content.js</code> 中定位。多处出现的同名文件复用同一张图。</p>
+<main id="works"></main>
+<script>
+const data = window.portfolio;
+function section(title, entries) {
+  const group = document.createElement('section');
+  const h = document.createElement('h2');
+  h.textContent = title;
+  const grid = document.createElement('div');
+  for (const [label, name] of entries) {
+    const fig = document.createElement('figure');
+    const link = document.createElement('a');
+    link.href = 'images/' + encodeURIComponent(name);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const img = new Image();
+    const size = document.createElement('small');
+    img.alt = label;
+    img.onload = () => {size.textContent = img.naturalWidth + ' × ' + img.naturalHeight};
+    img.onerror = () => {size.textContent = '文件未找到'};
+    img.src = link.href;
+    link.append(img);
+    const caption = document.createElement('figcaption');
+    caption.append(label, size);
+    const filename = document.createElement('code');
+    filename.textContent = name;
+    fig.append(link, caption, filename);
+    grid.append(fig);
+  }
+  group.append(h, grid);
+  document.querySelector('#works').append(group);
+}
+section('页面与导航', [
+  ['首页封面',data.home.image],['头像',data.portrait],['关于封面',data.about.image],
+  ['首页介绍',data.homeAbout.image],['关于内页',data.aboutArt.image],['作品列表',data.gallery.image],
+  ['联系封面',data.contact.image],['联系方式',data.reach.image],['404 页',data.notFound.image]
+]);
+for (const p of data.projects) {
+  section(p.title + ' · ' + p.sub, [['系列封面',p.image],...p.plates.map((file,i)=>['正文图 '+(i+1),file])]);
+}
+section('站点图标',[
+  ['浅色图标','KdMNQYLrg8zOxJbNubd1kKdOE4Q.svg'],['深色图标','ZoIlzkbx4SFvVtBaEzODlurkUas.svg']
+]);
+</script>
+</body>
+</html>

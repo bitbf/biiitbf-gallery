@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+src/vendor/** -text linguist-vendored
+assets/fonts/** linguist-vendored
