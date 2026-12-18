@@ -2,7 +2,7 @@
 
 摸鱼时攒了些画，搓了个小网站存一存，顺便晒一晒。
 
-[进来逛逛 ↗](https://biiitbf.framer.website/)
+[进来逛逛 ↗](https://biiitbf.framer.website/) · [小红书视频演示 ↗](https://xhslink.com/o/3NwWcAqJrlV "一个通宵搓出来了个个人网站☝️")
 
 [![BIIITBF 首页封面画作](assets/images/6H0gwU75Sl2pq8G0yHTaZAfawSA.jpg)](https://biiitbf.framer.website/)
 
